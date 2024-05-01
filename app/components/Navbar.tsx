@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   AppShell,
@@ -64,8 +64,8 @@ function Navbar({ children }: any) {
                 },
               }}
               component={Link}
-              label="Suspicions"
-              href="/suspicions"
+              label="Review Cases"
+              href="/review-cases"
             />
             <NavLink
               styles={{
