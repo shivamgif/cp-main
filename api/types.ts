@@ -11,7 +11,7 @@ export type GetChallengesOutput = {
   name: string;
   endDate: Date;
   branchName: string;
-  plagiarismCheckStatus: "in_progress" | "terminated" | "pending";
+  plagiarismCheckStatus: "in_progress" | "terminated" | "pending" | "archived";
 }[];
 
 // GET /plagiarism-check?challengeId=1234
@@ -22,53 +22,47 @@ export type GetPlagiarismCheckInput = {
 export type GetPlagiarismCheckOutput = {
   challengeId: number;
   challengeName: string;
-  status: "in_progress" | "terminated" | "pending";
-  reviewCases:
-    | {
-        id: string;
-        similarity: number;
-      }[]
-    | undefined;
+  status: "in_progress" | "terminated" | "archived";
   averageSimilarity: number | undefined;
   highestSimilarity: number | undefined;
-  archived: boolean;
 };
 
-// GET /review-case?id=1234
-export type GetReviewCaseInput = {
-  id: number;
-};
-
-export type GetReviewCaseOutput = {
-  id: number;
+// GET /code-comparisons?challengeId=1234
+export type GetCodeComparisonsInput = {
   challengeId: number;
-  challengeName: string;
-  graph: {
-    nodes: {
-      teamId: number;
-      students: {
-        id: number;
-        firstName: string;
-        lastName: string;
-      }[];
-      submissionDirectory: string; //git url or something idk?
-    };
-    edges: {
-      teamIds: number[];
-      similarity: number;
-    };
-  };
-  cheated: boolean | null;
-  archived: boolean;
 };
 
-// PATCH /review-case?id=1234
-export type PatchReviewCaseInput = {
+export type GetCodeComparisonsOutput = {
+  id: number;
+  teamA: {
+    id: number;
+    students: {
+      id: number;
+      firstName: string;
+      lastName: string;
+    }[];
+    codebase: string;
+  };
+  teamB: {
+    id: number;
+    students: {
+      id: number;
+      firstName: string;
+      lastName: string;
+    }[];
+    codebase: string;
+  };
+  similarity: number;
+  cheated: boolean;
+}[];
+
+// PATCH /code-comparisons/{id}
+export type PatchCodeComparisonInput = {
   id: string;
   cheated: boolean;
 };
 
-export type PatchReviewCaseOutput = GetReviewCaseOutput;
+export type PatchCodeComparisonOutput = null;
 
 // GET /overview?userId=1234
 export type GetOverviewInput = {
@@ -76,11 +70,6 @@ export type GetOverviewInput = {
 };
 
 export type GetOverviewOutput = {
-  unresolvedReviewCases: {
-    id: number;
-    challengeName: string;
-    similarity: number;
-  }[];
   challengesToBeChecked: {
     id: number;
     name: string;
@@ -99,7 +88,26 @@ export type InitiatePlagiarismCheckInput = {
   challengeId: string;
 };
 
-export type InitiatePlagiarismCheckOutput = GetPlagiarismCheckOutput;
+export type InitiatePlagiarismCheckOutput = null;
+
+// GET /available-engines
+export type GetAvailableEnginesInput = null;
+
+export type GetAvailableEnginesOutput = {
+  id: number;
+  name: string;
+  version: string;
+}[];
+
+// For the first prototype I would suggest a simple drop-down-menu on the settings-page for setting the user (instead of dealing with login stuff).
+// GET /users
+export type GetUsersInput = null;
+
+export type GetUsersOutput = {
+  id: number;
+  firstName: string;
+  lastName: string;
+}[];
 
 // GET test data from https://jsonplaceholder.typicode.com/
 export type GetTestDataInput = {

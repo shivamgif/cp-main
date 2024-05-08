@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   AppShell,
@@ -12,7 +12,7 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { IconCopyOff } from "@tabler/icons-react";
-import Link from "next/link"
+import Link from "next/link";
 
 function Navbar({ children }: any) {
   const [opened, { toggle }] = useDisclosure();
@@ -32,7 +32,7 @@ function Navbar({ children }: any) {
           <Stack gap={0}>
             <Group gap={5}>
               <IconCopyOff size={40} />
-              <Title>app</Title>
+              <Title>a-p-p</Title>
             </Group>
             <Text>anti-plagiarism-project</Text>
           </Stack>
@@ -56,16 +56,6 @@ function Navbar({ children }: any) {
               }}
               component={Link}
               href="/challenges"
-            />
-            <NavLink
-              styles={{
-                label: {
-                  fontSize: "15pt",
-                },
-              }}
-              component={Link}
-              label="Review Cases"
-              href="/review-cases"
             />
             <NavLink
               styles={{
