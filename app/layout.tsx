@@ -1,13 +1,13 @@
-import { ColorSchemeScript, MantineProvider } from "@mantine/core";
-import "@mantine/core/styles.css";
-import { theme } from "../theme";
-import Navbar from "./components/Navbar";
-import { SettingsProvider } from "./contexts/settingsProvider";
+import { ColorSchemeScript, MantineProvider } from "@mantine/core"
+import "@mantine/core/styles.css"
+import { theme } from "../theme"
+import Navbar from "./components/Navbar"
+import { SettingsProvider } from "./contexts/settingsProvider"
 
 export const metadata = {
   title: "Anti-Plagiarism-Project",
   description: "Anti-Plagiarism-Project",
-};
+}
 
 export default function RootLayout({ children }: { children: any }) {
   return (
@@ -28,5 +28,5 @@ export default function RootLayout({ children }: { children: any }) {
         </MantineProvider>
       </body>
     </html>
-  );
+  )
 }

@@ -6,3 +6,4 @@ README.md
 .eslintrc.json
 .eslintignore
 .vscode
+.prettierrc

@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   AppShell,
@@ -9,14 +9,14 @@ import {
   Text,
   Title,
   useMantineColorScheme,
-} from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
-import { IconCopyOff } from "@tabler/icons-react";
-import Link from "next/link";
+} from "@mantine/core"
+import { useDisclosure } from "@mantine/hooks"
+import { IconCopyOff } from "@tabler/icons-react"
+import Link from "next/link"
 
 function Navbar({ children }: any) {
-  const [opened, { toggle }] = useDisclosure();
-  const { setColorScheme, colorScheme } = useMantineColorScheme();
+  const [opened, { toggle }] = useDisclosure()
+  const { setColorScheme, colorScheme } = useMantineColorScheme()
 
   return (
     <AppShell
@@ -79,9 +79,9 @@ function Navbar({ children }: any) {
             checked={colorScheme === "dark"}
             onChange={(event) => {
               if (colorScheme === "dark") {
-                setColorScheme("light");
+                setColorScheme("light")
               } else {
-                setColorScheme("dark");
+                setColorScheme("dark")
               }
             }}
           />
@@ -90,7 +90,7 @@ function Navbar({ children }: any) {
 
       <AppShell.Main>{children}</AppShell.Main>
     </AppShell>
-  );
+  )
 }
 
-export default Navbar;
+export default Navbar

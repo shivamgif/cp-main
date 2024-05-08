@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import { useSettings } from "./contexts/settingsProvider";
-import { Stack, Text } from "@mantine/core";
+import { useSettings } from "./contexts/settingsProvider"
+import { Stack, Text } from "@mantine/core"
 
 export default function Overview() {
-  const { userId, engineId } = useSettings().settings;
+  const { userId, engineId } = useSettings().settings
   return (
     <Stack>
       <Text>Overview Page:</Text>
@@ -12,5 +12,5 @@ export default function Overview() {
       <Text>Engine ID: {engineId}</Text>
       <Text>API URL: {process.env.NEXT_PUBLIC_API_URL}</Text>
     </Stack>
-  );
+  )
 }

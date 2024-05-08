@@ -1,8 +1,7 @@
-# Use the official Node.js 20 Slim Image
-FROM node:20-slim
-
-# Install pnpm
-RUN npm install -g pnpm
+FROM node:20-slim AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
 
 # Set the working directory in the container
 WORKDIR /app
@@ -23,4 +22,4 @@ RUN pnpm build
 EXPOSE 3000
 
 # Start the Next.js server
-CMD ["yarn", "start"]
+CMD ["pnpm", "start"]

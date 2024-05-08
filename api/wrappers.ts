@@ -3,8 +3,8 @@ import {
   GetChallengesOutput,
   GetTestDataInput,
   GetTestDataOutput,
-} from "./types";
-import axios from "axios";
+} from "./types"
+import axios from "axios"
 
 export async function getChallenges(
   input: GetChallengesInput
@@ -19,8 +19,8 @@ export async function getChallenges(
         limit: input.limit,
       },
     }
-  );
-  return response.data;
+  )
+  return response.data
 }
 
 export async function getTestData(
@@ -28,6 +28,6 @@ export async function getTestData(
 ): Promise<GetTestDataOutput> {
   const response = await axios.get(
     `${process.env.NEXT_PUBLIC_API_URL}/posts/${input.id}`
-  );
-  return response.data;
+  )
+  return response.data
 }

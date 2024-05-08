@@ -1,3 +1,3 @@
 export default function Challenges() {
-  return <div>Hello Challenges!</div>;
+  return <div>Hello Challenges!</div>
 }
