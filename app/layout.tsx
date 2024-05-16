@@ -1,13 +1,14 @@
+"use client"
+
 import { ColorSchemeScript, MantineProvider } from "@mantine/core"
-import "@mantine/core/styles.css"
+import "@mantine/core/styles.layer.css"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import "mantine-datatable/styles.layer.css"
 import { theme } from "../theme"
 import Navbar from "./components/Navbar"
 import { SettingsProvider } from "./contexts/settingsProvider"
 
-export const metadata = {
-  title: "Anti-Plagiarism-Project",
-  description: "Anti-Plagiarism-Project",
-}
+const queryClient = new QueryClient()
 
 export default function RootLayout({ children }: { children: any }) {
   return (
@@ -21,11 +22,13 @@ export default function RootLayout({ children }: { children: any }) {
         />
       </head>
       <body>
-        <MantineProvider theme={theme}>
-          <SettingsProvider>
-            <Navbar>{children}</Navbar>
-          </SettingsProvider>
-        </MantineProvider>
+        <QueryClientProvider client={queryClient}>
+          <MantineProvider theme={theme}>
+            <SettingsProvider>
+              <Navbar>{children}</Navbar>
+            </SettingsProvider>
+          </MantineProvider>
+        </QueryClientProvider>
       </body>
     </html>
   )

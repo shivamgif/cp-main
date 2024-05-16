@@ -1,6 +1,6 @@
 "use client"
 
-import { Stack, Select, Text, Title } from "@mantine/core"
+import { Select, Stack, Text, Title } from "@mantine/core"
 import { useSettings } from "../contexts/settingsProvider"
 
 export default function Settings() {
@@ -22,11 +22,11 @@ export default function Settings() {
             { value: "1", label: "User 1" },
             { value: "2", label: "User 2" },
           ]}
-          value={settings.userId}
+          value={settings.userId?.toString()}
           onChange={(value) => {
             if (!value) return
             setSettings((prev) => {
-              const newSettings = { ...prev, userId: value }
+              const newSettings = { ...prev, userId: Number(value) }
               localStorage.setItem("settings", JSON.stringify(newSettings))
               return newSettings
             })
@@ -42,11 +42,11 @@ export default function Settings() {
             { value: "1", label: "Engine 1" },
             { value: "2", label: "Engine 2" },
           ]}
-          value={settings.engineId}
+          value={settings.engineId?.toString()}
           onChange={(value) => {
             if (!value) return
             setSettings((prev) => {
-              const newSettings = { ...prev, engineId: value }
+              const newSettings = { ...prev, engineId: Number(value) }
               localStorage.setItem("settings", JSON.stringify(newSettings))
               return newSettings
             })

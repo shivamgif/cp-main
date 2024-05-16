@@ -1,28 +1,31 @@
 "use client"
 
 import {
+  Dispatch,
+  ReactNode,
+  SetStateAction,
   createContext,
+  useContext,
   useEffect,
   useState,
-  useContext,
-  ReactNode,
 } from "react"
-import { Dispatch, SetStateAction } from "react"
 
 type Settings = {
-  userId: string | undefined
-  engineId: string | undefined
+  userId: number | undefined
+  engineId: number | undefined
 }
 
 const SettingsContext = createContext<{
   settings: Settings
   setSettings: Dispatch<SetStateAction<Settings>> | undefined
+  settingsLoading: boolean
 }>({
   settings: {
     userId: undefined,
     engineId: undefined,
   },
   setSettings: undefined,
+  settingsLoading: true,
 })
 
 export const useSettings = () => useContext(SettingsContext)
@@ -32,16 +35,20 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     userId: undefined,
     engineId: undefined,
   })
+  const [settingsLoading, setLoading] = useState(true)
 
   useEffect(() => {
     const storedSettings = localStorage.getItem("settings")
     if (storedSettings) {
       setSettings(JSON.parse(storedSettings))
     }
+    setLoading(false)
   }, [])
 
   return (
-    <SettingsContext.Provider value={{ settings, setSettings }}>
+    <SettingsContext.Provider
+      value={{ settings, setSettings, settingsLoading }}
+    >
       {children}
     </SettingsContext.Provider>
   )

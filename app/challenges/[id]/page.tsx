@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { Loader, Text, Center } from "@mantine/core"
+import { Center, Loader, Text } from "@mantine/core"
+import { useEffect, useState } from "react"
 import { getTestData } from "../../../api/wrappers"
 
-export default function ReviewCase({ params }: { params: { id: string } }) {
+export default function Challenge({ params }: { params: { id: string } }) {
   const [data, setData] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -21,7 +21,7 @@ export default function ReviewCase({ params }: { params: { id: string } }) {
     }
 
     fetchData()
-  }, [])
+  }, [params.id])
 
   return (
     <div>

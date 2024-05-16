@@ -1,15 +1,15 @@
 // GET /challenges?user_id=1234 + sorting/pagination
 export type GetChallengesInput = {
   userId: number
-  sort: "endDate" | "branchName"
-  page: number
-  limit: number
+  //sort: "endDate" | "branchName"
+  //page: number
+  //limit: number
 }
 
 export type GetChallengesOutput = {
   id: number
   name: string
-  endDate: Date
+  endDate: string //"2024-06-01 00:00:00"
   branchName: string
   plagiarismCheckStatus: "in_progress" | "terminated" | "pending" | "archived"
 }[]
