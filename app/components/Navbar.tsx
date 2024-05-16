@@ -11,7 +11,7 @@ import {
   useMantineColorScheme,
 } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
-import { IconCopyOff } from "@tabler/icons-react"
+import { IconCopyOff, IconAdjustmentsHorizontal, IconGauge , IconKarate } from "@tabler/icons-react"
 import Link from "next/link"
 
 function Navbar({ children }: any) {
@@ -23,7 +23,7 @@ function Navbar({ children }: any) {
       navbar={{
         width: 250,
         breakpoint: "sm",
-        collapsed: { mobile: !opened },
+        collapsed: { mobile: opened },
       }}
       padding="md"
     >
@@ -45,6 +45,7 @@ function Navbar({ children }: any) {
               }}
               component={Link}
               label="Overview"
+              leftSection={<IconGauge />}
               href="/"
             />
             <NavLink
@@ -56,6 +57,7 @@ function Navbar({ children }: any) {
               }}
               component={Link}
               href="/challenges"
+              leftSection={<IconKarate />}
             />
             <NavLink
               styles={{
@@ -66,6 +68,7 @@ function Navbar({ children }: any) {
               component={Link}
               label="Settings"
               href="/settings"
+              leftSection={<IconAdjustmentsHorizontal />}
             />
           </Stack>
           <Switch
